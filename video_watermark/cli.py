@@ -6,6 +6,7 @@ import argparse
 import contextlib
 import io
 import json
+from importlib.metadata import version
 from pathlib import Path
 
 import cv2
@@ -104,6 +105,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="video-watermark",
         description="DWT-DCT-SVD non-blind video watermark prototype",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {version('dwt-dct-svd-video-watermark')}",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 

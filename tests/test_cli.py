@@ -1,11 +1,25 @@
 from __future__ import annotations
 
 import json
+from importlib.metadata import version
 
 import cv2
 import numpy as np
+import pytest
 
 from video_watermark.cli import main
+
+
+def test_cli_version_matches_package_metadata(capsys):
+    expected_version = version("dwt-dct-svd-video-watermark")
+
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--version"])
+
+    assert exc_info.value.code == 0
+    assert capsys.readouterr().out.strip() == (
+        f"video-watermark {expected_version}"
+    )
 
 
 def _write_demo_video(path: str) -> None:
